@@ -1,0 +1,26 @@
+{
+    "name": "Youtube Shorts Blocker",
+    "version": "1.0.0",
+    "description": "A Chrome extension to block Youtube Shorts",
+    "action": {
+        "default_popup": "view/popup.html"
+    },
+    "icons": {},
+    "content_scripts": [{
+        "all_frames": true,
+        "js": [ "/src/script.js" ],
+        "matches": [ "https://www.youtube.com/*" ],
+        "run_at": "document_start"
+    }],
+    "web_accessible_resources": [{
+        "resources": ["/src/content.js"],
+        "matches": ["<all_urls>"]
+    }],
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "youtube-shorts-blocker@rn",
+            "strict_min_version": "109.0"
+        }
+    },
+    "manifest_version": 3
+}
